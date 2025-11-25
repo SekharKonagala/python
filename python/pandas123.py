@@ -1,0 +1,19 @@
+import pandas as p
+data={
+     'name':['raju','siva','gopi','venkat','phani','rama'],
+     'salary':[100000,110000,120000,130000,140000,150000],
+     'dept':['dev','test','dev','test','dev','test'],
+     'age':[36,37,33,38,None,35],
+    }
+df=p.DataFrame(data)
+#print(df)
+#df.info()
+#print(df.describe())
+#output=df[['name','salary']]
+#output=df[df['age']>36]
+#output=df['age'].mean()
+df['bonus']=df['salary']*0.1
+df['total_salary']=df['salary']+df['bonus']
+df['age'].fillna(df['age'].mean(),inplace=True)
+output=df.groupby('dept').count()['name']
+print(output)
